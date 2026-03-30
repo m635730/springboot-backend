@@ -2,7 +2,6 @@ package com.example.springboot_backend.controller;
 
 import java.util.List;
 
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,39 +27,33 @@ public class EmployeeController {
     }
 
     // VIEW all employees
-    // Allow Admin + Employee
     @GetMapping
-    @PreAuthorize("hasAnyRole('Admin', 'Employee')")
     public List<Employee> getEmployees() {
         return service.getAll();
     }
 
     // VIEW single employee
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('Admin', 'Employee')")
     public Employee getEmployee(@PathVariable Long id) {
         return service.getById(id);
     }
 
-    // CREATE employee — ONLY ADMIN
+    // CREATE employee
     @PostMapping
-    @PreAuthorize("hasRole('Admin')")
     public Employee create(@RequestBody Employee emp) {
         return service.create(emp);
     }
 
-    // UPDATE employee — ONLY ADMIN
+    // UPDATE employee
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('Admin')")
     public Employee update(
             @PathVariable Long id,
             @RequestBody Employee emp) {
         return service.update(id, emp);
     }
 
-    // DELETE employee — ONLY ADMIN
+    // DELETE employee
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('Admin')")
     public void delete(@PathVariable Long id) {
         service.delete(id);
     }
